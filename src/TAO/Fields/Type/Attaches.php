@@ -28,7 +28,7 @@ class Attaches extends StringField implements \IteratorAggregate
 	public function createField(Blueprint $table, $column = false)
 	{
 		$column = $column ? $column : $this->name;
-		return $table->text($column);
+		return $table->text($column)->nullable();
 	}
 
 	/**

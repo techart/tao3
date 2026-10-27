@@ -12,7 +12,7 @@ class Decimal extends FloatField
 		$unsigned = (bool)$this->typeParamsEnumArg(array('unsigned'));
 		$method = $unsigned ? "unsignedDecimal" : 'decimal';
 
-		return $table->$method($this->name, $digs, $prec)->default($this->defaultValue());
+		return $table->$method($this->name, $digs, $prec)->default($this->defaultValue())->nullable();
 	}
 
 	public function set($value)

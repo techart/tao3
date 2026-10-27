@@ -17,7 +17,7 @@ class Integer extends Field
 		$size = $this->typeParamsEnumArg(array('tiny', 'small', 'medium', 'big'));
 		$unsigned = (bool)$this->typeParamsEnumArg(array('unsigned'));
 		$method = $size ? "{$size}Integer" : 'integer';
-		return $table->$method($this->name, false, $unsigned)->default($this->defaultValue());
+		return $table->$method($this->name, false, $unsigned)->default($this->defaultValue())->nullable();
 	}
 
 	/**

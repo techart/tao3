@@ -17,7 +17,7 @@ class FloatField extends Field
 	public function createField(Blueprint $table)
 	{
 		list($digs, $prec) = $this->lengths();
-		return $table->float($this->name, $digs, $prec)->default($this->defaultValue());
+		return $table->float($this->name, $digs, $prec)->default($this->defaultValue())->nullable();
 	}
 	
 	protected function lengths()

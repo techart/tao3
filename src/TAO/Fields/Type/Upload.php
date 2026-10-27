@@ -34,15 +34,15 @@ class Upload extends Field
 			if ($args = $this->typeParamsArgs()) {
 				foreach ($args as $arg) {
 					if ($arg == 'longtext') {
-						return $table->longText($this->name);
+						return $table->longText($this->name)->nullable();
 					} elseif ($arg == 'mediumtext') {
-						return $table->mediumText($this->name);
+						return $table->mediumText($this->name)->nullable();
 					}
 				}
 			}
-			return $table->text($this->name);
+			return $table->text($this->name)->nullable();
 		}
-		return $table->string($this->name, 250)->default('');
+		return $table->string($this->name, 250)->default('')->nullable();
 	}
 
 	/**

@@ -24,7 +24,7 @@ class StringField extends MultivariantField
 	{
 		$column = $column? $column : $this->name;
 		$len = $this->typeParamsIntArg(250);
-		return $table->string($column, $len)->default('');
+		return $table->string($column, $len)->default('')->nullable();
 	}
 
 	/**

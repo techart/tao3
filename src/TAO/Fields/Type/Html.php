@@ -14,7 +14,7 @@ class Html extends Text
 	public function createField(Blueprint $table, $column = false)
 	{
 		$column = $column? $column : $this->name;
-		return $table->longText($column);
+		return $table->longText($column)->nullable();
 	}
 
 	/**

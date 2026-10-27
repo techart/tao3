@@ -18,7 +18,7 @@ class Password extends StringField
 	public function createField(Blueprint $table, $column = false)
 	{
 		$column = $column? $column : $this->name;
-		return $table->string($column, 150)->default('');
+		return $table->string($column, 150)->default('')->nullable();
 	}
 
 	/**

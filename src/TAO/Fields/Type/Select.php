@@ -28,9 +28,9 @@ class Select extends Field
 			}
 		}
 		if ($string) {
-			return $table->string($this->name, $length)->default('');
+			return $table->string($this->name, $length)->default('')->nullable();
 		}
-		return $table->integer($this->name, false, false)->default(0);
+		return $table->integer($this->name, false, false)->default(0)->nullable();
 	}
 	
 	public function defaultValue()
