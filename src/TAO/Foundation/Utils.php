@@ -96,14 +96,14 @@ class Utils
 		return $data;
 	}
 
-	public function dataDecode($data)
+	public function dataDecode($data, $allowedClasses = [])
 	{
 		$data = str_replace('(s)', '/', $data);
 		$data = str_replace('(p)', '+', $data);
 		$data = str_replace('(1)', '=', $data);
 		$data = str_replace('(2)', '==', $data);
 		$data = base64_decode($data);
-		$data = unserialize($data);
+		$data = unserialize($data, ['allowed_classes' => $allowedClasses]);
 		return $data;
 	}
 
