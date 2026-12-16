@@ -132,6 +132,10 @@ class MultiCheckbox extends Field
 	 * Сохранение в базу
 	 */
 	public function save() {
+		if (!$this->relationsIsLoaded) {
+			return;
+		}
+
 		\DB::transaction(function () {
 			// Удалим старые значения
 			$this->table()
